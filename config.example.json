@@ -1,0 +1,27 @@
+{
+  "_help": "Copy this file to config.json and edit it. ~ means your home folder. Leave a path empty (\"\") for a bot you don't use: its card shows 'not set up'.",
+  "demo": true,
+  "port": 8760,
+  "vault": "~/Documents/Obsidian/MyVault",
+  "clipper_dir": "~/GTA6-Clips",
+  "store_snapshot": "~/shopify-store-terminal/snapshot.json",
+  "janitor_logs": "~/storage-janitor/logs",
+  "janitor_ps1": "~/storage-janitor/storage-janitor.ps1",
+  "janitor_task": "StorageJanitor",
+  "notifications": true,
+  "auto_clean": false,
+  "bots": {
+    "clipper": {"name": "Clipper bot", "project": "YouTube Shorts"},
+    "store": {"name": "Ads bot", "project": "Online store"},
+    "janitor": {"name": "Janitor bot", "project": "PC Storage"}
+  },
+  "terminals": [
+    {"id": "clipper", "name": "GTA 6 Clipper", "port": 8765, "project": "YouTube Shorts", "icons": ["youtube", "twitch"],
+     "dir": "~/GTA6-Clips", "cmd": ["{pythonw}", "dashboard_server.py"], "autostart": false},
+    {"id": "store", "name": "Store terminal", "port": 8766, "project": "Online store", "icons": ["shopify", "meta"],
+     "dir": "~/shopify-store-terminal", "cmd": ["{pythonw}", "server.py"], "autostart": false},
+    {"id": "trading", "name": "Day Trading Dashboard", "port": 8767, "project": "Day Trading Dashboard", "icons": ["react"],
+     "dir": "~/day-trading-dashboard", "cmd": ["cmd", "/c", "npm", "run", "dev", "--", "--port", "8767", "--strictPort", "--host", "127.0.0.1"],
+     "autostart": false}
+  ]
+}

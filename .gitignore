@@ -1,0 +1,10 @@
+# local state and credentials (never commit)
+config.json
+shopify.json
+autostart.json
+news_state.json
+.taste-skill/
+*.bak
+__pycache__/
+*.pyc
+demo/

@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Agent HQ. Deal (design-taste-frontend): palette blue-black-cornflower (near-black navy ground, sky-blue
+     accent: a dim control room where only status colour and the accent draw the eye), type Geist + Geist Mono,
+     radius soft. Dashboard, not a marketing page: no hero, sections or photographs. -->
+<html lang="en" data-radius="soft">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent HQ</title>
+<meta name="description" content="Every agent, terminal and project on this PC in one place.">
+<meta name="theme-color" content="#0a0d14">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='5' y='9' width='22' height='18' rx='5' fill='%23aeb7c6'/%3E%3Ccircle cx='12' cy='18' r='2.6' fill='%235ab9fc'/%3E%3Ccircle cx='20' cy='18' r='2.6' fill='%235ab9fc'/%3E%3Cpath d='M16 9V4' stroke='%23aeb7c6' stroke-width='2'/%3E%3Ccircle cx='16' cy='4' r='2.2' fill='%232456d6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <a class="brand" href="#fleet" aria-label="Agent HQ home">
+    <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect x="5" y="9" width="22" height="18" rx="5" fill="currentColor"/><circle cx="12" cy="18" r="2.6" fill="#5ab9fc"/><circle cx="20" cy="18" r="2.6" fill="#5ab9fc"/><path d="M16 9V4" stroke="currentColor" stroke-width="2"/><circle cx="16" cy="4" r="2.2" fill="#2456d6"/></svg>
+    <span>Agent HQ</span>
+  </a>
+  <div class="summary" id="summary" aria-live="polite"></div>
+  <div class="top-right">
+    <span class="mono muted" id="updated">Loading</span>
+    <button class="btn btn-ghost" id="refresh" type="button">Refresh now</button>
+  </div>
+</header>
+
+<div class="shell">
+  <nav class="rail" aria-label="Sections">
+    <p class="rail-label">Overview</p>
+    <a href="#fleet" data-nav="fleet">Agents</a>
+    <a href="#news" data-nav="news">Announcements <span class="badge" id="news-badge" hidden></span></a>
+    <a href="#terminals" data-nav="terminals">Terminals</a>
+    <a href="#projects" data-nav="projects">Projects</a>
+    <p class="rail-label">Open a terminal</p>
+    <div id="rail-terminals"></div>
+  </nav>
+
+  <main id="main" tabindex="-1">
+    <div id="view-home">
+      <section class="block" id="fleet" aria-labelledby="h-fleet">
+        <div class="block-head">
+          <h1 id="h-fleet">Agents</h1>
+          <p class="muted">What each bot reads, what it makes, and how the last 7 days went. Click a bot for its full log.</p>
+        </div>
+        <div class="fleet" id="fleet-grid"></div>
+      </section>
+
+      <section class="block" id="news" aria-labelledby="h-news">
+        <div class="block-head">
+          <h2 id="h-news">Announcements</h2>
+          <p class="muted">Each bot calls out what it just did. New ones also pop up as Windows notifications, even when this page is closed.</p>
+        </div>
+        <div class="news-bar">
+          <div class="news-alerts" id="news-alerts"></div>
+          <div class="news-actions">
+            <button class="btn btn-ghost" type="button" id="news-test">Send a test notification</button>
+            <button class="btn btn-ghost" type="button" id="news-read">Mark all read</button>
+          </div>
+        </div>
+        <p class="shop-status" id="shop-status"></p>
+        <p class="power-msg" id="news-msg" role="status"></p>
+        <ol class="news" id="news-list"></ol>
+      </section>
+
+      <section class="block" id="terminals" aria-labelledby="h-term">
+        <div class="block-head">
+          <h2 id="h-term">Terminals</h2>
+          <p class="muted">Live screens of each dashboard. Open one here, or start it if it is down.</p>
+        </div>
+        <div class="screens" id="screens"></div>
+      </section>
+
+      <section class="block" id="projects" aria-labelledby="h-proj">
+        <div class="block-head">
+          <h2 id="h-proj">Projects</h2>
+          <p class="muted">From the Obsidian vault, newest update first.</p>
+        </div>
+        <div class="projects" id="project-list"></div>
+      </section>
+    </div>
+
+    <div id="view-terminal" hidden>
+      <div class="term-bar">
+        <a class="btn btn-ghost" href="#terminals">Back to HQ</a>
+        <strong id="term-title"></strong>
+        <span class="mono muted" id="term-url"></span>
+        <a class="btn btn-ghost" id="term-newtab" target="_blank" rel="noopener">Open in a new tab</a>
+      </div>
+      <div class="term-frame"><iframe id="term-iframe" title="Terminal"></iframe></div>
+    </div>
+  </main>
+</div>
+
+<dialog class="drawer" id="drawer" aria-labelledby="d-name">
+  <div class="drawer-inner" id="drawer-body"></div>
+</dialog>
+
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<footer class="foot mono muted">Reads your data, never changes it · Start, Stop and login switches only touch the terminals listed here · runs on 127.0.0.1 only · icons: Simple Icons and their owners' marks</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
